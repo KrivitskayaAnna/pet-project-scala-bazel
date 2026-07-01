@@ -5,6 +5,6 @@ scala_binary(
     srcs = ["Main.scala"],
     main_class = "ru.krivitskaya.anna.Main",
     deps = [
-           "@maven//:dev_zio_zio_2_13",
+        "@maven//:dev_zio_zio_2_13",
     ],
 )
