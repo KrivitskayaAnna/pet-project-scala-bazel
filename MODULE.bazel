@@ -1,0 +1,33 @@
+bazel_dep(name = "rules_scala", version = "7.2.6")
+bazel_dep(name = "rules_jvm_external", version = "6.7")
+bazel_dep(name = "rules_proto", version = "7.1.0")
+bazel_dep(name = "rules_proto_grpc_scala", version = "5.7.0")
+
+scala_config = use_extension("@rules_scala//scala/extensions:config.bzl", "scala_config")
+scala_config.settings(
+    scala_version = "2.13.18",
+)
+
+scala_deps = use_extension("@rules_scala//scala/extensions:deps.bzl", "scala_deps")
+scala_deps.scala()
+scala_deps.junit()
+scala_deps.scalatest()
+
+maven = use_extension(
+    "@rules_jvm_external//:extensions.bzl",
+    "maven",
+)
+
+maven.install(
+    artifacts = [
+        "dev.zio:zio_2.13:2.1.9",
+        "dev.zio:zio-test_2.13:2.1.9",
+        "dev.zio:zio-test-junit_2.13:2.1.9",
+        "io.grpc:grpc-netty-shaded:1.74.0",
+    ],
+    repositories = ["https://repo1.maven.org/maven2"],
+    version_conflict_policy = "pinned",
+)
+use_repo(maven, "maven")
+
+register_toolchains("//tools:transitive_scala_toolchain")

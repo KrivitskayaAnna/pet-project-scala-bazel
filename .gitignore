@@ -1,0 +1,9 @@
+.idea
+.bsp
+.DS_Store
+.bazelbsp
+bazel-bin
+bazel-out
+bazel-pet-project-bazel
+bazel-testlogs
+MODULE.bazel.lock
